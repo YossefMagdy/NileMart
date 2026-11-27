@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('New category')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: nav('categories')}"></header>
+
+<main>
+    <div class="page-head">
+        <h1>New category</h1>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/categories}" th:object="${category}" method="post">
+            <div class="field">
+                <label for="name">Name</label>
+                <input th:field="*{name}" th:errorclass="is-invalid" placeholder="e.g. Mobile Phones">
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="field">
+                <label for="slug">Slug</label>
+                <input th:field="*{slug}" th:errorclass="is-invalid" placeholder="e.g. mobile-phones">
+                <div class="hint">Lower-case letters, digits and hyphens only.</div>
+                <span class="error" th:if="${#fields.hasErrors('slug')}" th:errors="*{slug}"></span>
+            </div>
+
+            <div class="field">
+                <label for="parentSlug">Parent</label>
+                <select th:field="*{parentSlug}" th:errorclass="is-invalid">
+                    <option value="">None (top level)</option>
+                    <option th:each="p : ${parents}" th:value="${p.slug}" th:text="${p.name}"></option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('parentSlug')}" th:errors="*{parentSlug}"></span>
+            </div>
+
+            <div class="field">
+                <label for="displayOrder">Display order</label>
+                <input type="number" min="0" th:field="*{displayOrder}" th:errorclass="is-invalid">
+                <span class="error" th:if="${#fields.hasErrors('displayOrder')}" th:errors="*{displayOrder}"></span>
+            </div>
+
+            <div class="field">
+                <label class="check"><input type="checkbox" th:field="*{active}"> Active</label>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Save category</button>
+                <a class="btn-link" th:href="@{/categories}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

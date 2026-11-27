@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('New brand')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: nav('brands')}"></header>
+
+<main>
+    <div class="page-head">
+        <h1>New brand</h1>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/brands}" th:object="${brand}" method="post">
+            <div class="field">
+                <label for="name">Name</label>
+                <input th:field="*{name}" th:errorclass="is-invalid" placeholder="e.g. Nile Cotton">
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="field">
+                <label for="slug">Slug</label>
+                <input th:field="*{slug}" th:errorclass="is-invalid" placeholder="e.g. nile-cotton">
+                <div class="hint">Lower-case letters, digits and hyphens only.</div>
+                <span class="error" th:if="${#fields.hasErrors('slug')}" th:errors="*{slug}"></span>
+            </div>
+
+            <div class="field">
+                <label class="check"><input type="checkbox" th:field="*{active}"> Active</label>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Save brand</button>
+                <a class="btn-link" th:href="@{/brands}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

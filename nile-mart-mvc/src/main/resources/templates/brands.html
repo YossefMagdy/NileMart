@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Brands')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: nav('brands')}"></header>
+
+<main>
+    <div class="page-head">
+        <h1>Brands</h1>
+        <a class="btn" th:href="@{/brands/new}">+ Add brand</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Active</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="brand : ${brands}">
+                <td th:text="${brand.name}"></td>
+                <td class="slug" th:text="${brand.slug}"></td>
+                <td>
+                    <span class="badge" th:classappend="${brand.active} ? 'badge-yes' : 'badge-no'"
+                          th:text="${brand.active ? 'Yes' : 'No'}"></span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(brands)}">
+                <td colspan="3" class="empty">No brands yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: nav('categories')}"></header>
+
+<main>
+    <div class="page-head">
+        <h1>Categories</h1>
+        <a class="btn" th:href="@{/categories/new}">+ Add category</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Parent</th>
+                <th class="num">Order</th>
+                <th>Active</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="category : ${categories}"
+                th:classappend="${category.parentSlug.isEmpty()} ? 'parent-row'">
+                <td th:classappend="${!category.parentSlug.isEmpty()} ? 'sub-name'"
+                    th:text="${category.parentSlug.isEmpty() ? category.name : '— ' + category.name}"></td>
+                <td class="slug" th:text="${category.slug}"></td>
+                <td th:if="${category.parentSlug.isEmpty()}" class="dash">—</td>
+                <td th:unless="${category.parentSlug.isEmpty()}" th:text="${categoryNames[category.parentSlug]}"></td>
+                <td class="num" th:text="${category.displayOrder}"></td>
+                <td>
+                    <span class="badge" th:classappend="${category.active} ? 'badge-yes' : 'badge-no'"
+                          th:text="${category.active ? 'Yes' : 'No'}"></span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(categories)}">
+                <td colspan="5" class="empty">No categories yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('New product')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: nav('products')}"></header>
+
+<main>
+    <div class="page-head">
+        <h1>New product</h1>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/products}" th:object="${product}" method="post">
+            <div class="field">
+                <label for="sku">SKU</label>
+                <input th:field="*{sku}" th:errorclass="is-invalid" placeholder="e.g. PH-A55-128">
+                <span class="error" th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></span>
+            </div>
+
+            <div class="field">
+                <label for="name">Name</label>
+                <input th:field="*{name}" th:errorclass="is-invalid">
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="field">
+                <label for="category">Category</label>
+                <select th:field="*{category}" th:errorclass="is-invalid">
+                    <option value="">Choose a sub-category</option>
+                    <option th:each="c : ${subCategories}" th:value="${c.slug}" th:text="${c.name}"></option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+            </div>
+
+            <div class="field">
+                <label for="brandSlug">Brand</label>
+                <select th:field="*{brandSlug}" th:errorclass="is-invalid">
+                    <option value="">No brand</option>
+                    <option th:each="b : ${activeBrands}" th:value="${b.slug}" th:text="${b.name}"></option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('brandSlug')}" th:errors="*{brandSlug}"></span>
+            </div>
+
+            <div class="field">
+                <label for="price">Price (EGP)</label>
+                <input th:field="*{price}" th:errorclass="is-invalid" placeholder="e.g. 18500.00">
+                <span class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+            </div>
+
+            <div class="field">
+                <label for="inStock">Stock</label>
+                <input type="number" min="0" th:field="*{inStock}" th:errorclass="is-invalid">
+                <span class="error" th:if="${#fields.hasErrors('inStock')}" th:errors="*{inStock}"></span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Save product</button>
+                <a class="btn-link" th:href="@{/products}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

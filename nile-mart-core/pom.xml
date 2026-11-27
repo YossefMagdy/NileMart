@@ -8,6 +8,8 @@
     <artifactId>nile-mart-core</artifactId>
     <version>1.0.1</version>
 
+    <packaging>war</packaging>
+
     <properties>
         <maven.compiler.source>26</maven.compiler.source>
         <maven.compiler.target>26</maven.compiler.target>

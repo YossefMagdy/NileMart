@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Products')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: nav('products')}"></header>
+
+<main>
+    <div class="page-head">
+        <h1>Available Products</h1>
+        <a class="btn" th:href="@{/new}">+ Add product</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>SKU</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Brand</th>
+                <th class="num">Price</th>
+                <th class="num">Stock</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${availableProducts}">
+                <td class="slug" th:text="${product.sku}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${categoryNames[product.category]}"></td>
+                <td th:if="${#strings.isEmpty(product.brandSlug)}" class="dash">—</td>
+                <td th:unless="${#strings.isEmpty(product.brandSlug)}" th:text="${brandNames[product.brandSlug]}"></td>
+                <td class="num" th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')} + ' EGP'"></td>
+                <td class="num" th:text="${product.inStock}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(availableProducts)}">
+                <td colspan="6" class="empty">No products in stock.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>
